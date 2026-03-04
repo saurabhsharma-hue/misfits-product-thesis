@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misfits — Product Thesis</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #050505;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== NARRATIVE SECTIONS ===== */
+  .narrative {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+  }
+
+  .hero-logo {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #FF6B35;
+    margin-bottom: 40px;
+  }
+
+  .hero-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    max-width: 600px;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: #555;
+    font-weight: 400;
+    line-height: 1.6;
+    max-width: 440px;
+  }
+
+  .hero-scroll {
+    margin-top: 60px;
+    font-size: 11px;
+    color: #333;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: pulse-down 2s infinite;
+  }
+
+  @keyframes pulse-down {
+    0%, 100% { opacity: 0.3; transform: translateY(0); }
+    50% { opacity: 0.7; transform: translateY(4px); }
+  }
+
+  /* Layer sections */
+  .layer {
+    padding: 120px 0;
+    border-top: 1px solid #111;
+  }
+
+  .layer-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: #FF6B35;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .layer-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 44px;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 32px;
+  }
+
+  .layer-quote {
+    font-family: 'Instrument Serif', serif;
+    font-size: 28px;
+    font-style: italic;
+    line-height: 1.4;
+    color: #888;
+    margin-bottom: 40px;
+    padding-left: 24px;
+    border-left: 2px solid #222;
+  }
+
+  .layer-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #999;
+    margin-bottom: 24px;
+  }
+
+  .layer-text strong {
+    color: #ddd;
+    font-weight: 600;
+  }
+
+  .layer-list {
+    list-style: none;
+    margin-bottom: 32px;
+  }
+
+  .layer-list li {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #888;
+    padding: 8px 0;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .layer-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 6px;
+    height: 6px;
+    background: #FF6B35;
+    border-radius: 50%;
+  }
+
+  .layer-list li strong {
+    color: #ccc;
+  }
+
+  .layer-callout {
+    background: #0a0a0a;
+    border: 1px solid #151515;
+    border-radius: 16px;
+    padding: 24px;
+    margin: 32px 0;
+  }
+
+  .layer-callout-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #FF6B35;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .layer-callout p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #888;
+  }
+
+  .layer-callout p strong {
+    color: #ccc;
+  }
+
+  .layer-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0 32px;
+  }
+
+  .layer-table th {
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    color: #555;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 12px;
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .layer-table td {
+    font-size: 13px;
+    color: #888;
+    padding: 10px 12px;
+    border-bottom: 1px solid #0f0f0f;
+    line-height: 1.5;
+  }
+
+  .layer-table td strong {
+    color: #ccc;
+  }
+
+  .layer-code {
+    background: #0a0a0a;
+    border: 1px solid #151515;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 24px 0;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #666;
+    overflow-x: auto;
+  }
+
+  .sub-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin: 40px 0 16px;
+    color: #ddd;
+  }
+
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: #222;
+    margin: 48px 0;
+  }
+
+  /* ===== SCREENS AREA ===== */
+  .screens-area {
+    padding: 60px 24px 80px;
+    overflow-x: auto;
+  }
+
+  .screens-row {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .screen-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .screen-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #444;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .screen-note {
+    max-width: 280px;
+    font-size: 11px;
+    color: #444;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  /* ===== PHONE ===== */
+  .phone {
+    width: 280px;
+    height: 580px;
+    background: #000;
+    border-radius: 36px;
+    border: 1.5px solid #1a1a1a;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.03), 0 30px 80px rgba(0,0,0,0.5);
+  }
+
+  .notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 26px;
+    background: #000;
+    border-radius: 0 0 16px 16px;
+    z-index: 20;
+  }
+
+  .sbar {
+    height: 46px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 24px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    position: relative;
+    z-index: 10;
+  }
+
+  .sbody {
+    height: calc(100% - 46px - 66px);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .sbody::-webkit-scrollbar { display: none; }
+
+  .tbar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 66px;
+    background: rgba(0,0,0,0.92);
+    backdrop-filter: blur(20px);
+    border-top: 0.5px solid #1a1a1a;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-around;
+    padding: 8px 8px 0;
+    z-index: 10;
+  }
+
+  .tb {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 9px;
+    font-weight: 500;
+    color: #333;
+  }
+
+  .tb.on { color: #FF6B35; }
+  .tb-i { font-size: 16px; margin-bottom: 1px; }
+
+  /* ===== COMPONENT STYLES ===== */
+
+  /* Home */
+  .h-top { padding: 6px 16px 0; }
+  .h-greet { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+  .h-sub { font-size: 12px; color: #444; margin-top: 2px; }
+
+  .h-modes {
+    display: flex;
+    gap: 7px;
+    padding: 14px 16px 0;
+  }
+
+  .h-mode {
+    flex: 1;
+    padding: 14px 10px;
+    border-radius: 14px;
+    border: 1px solid #151515;
+    background: #0a0a0a;
+  }
+
+  .h-mode.a { border-color: rgba(255,107,53,0.15); background: rgba(255,107,53,0.03); }
+  .h-mode.g { border-color: rgba(34,197,94,0.15); background: rgba(34,197,94,0.03); }
+
+  .hm-icon { font-size: 18px; margin-bottom: 6px; }
+  .hm-t { font-size: 12px; font-weight: 700; margin-bottom: 1px; }
+  .hm-s { font-size: 9px; color: #444; line-height: 1.3; }
+
+  /* Groups */
+  .h-sec { padding: 16px 16px 0; }
+  .h-sec-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .h-sec-t { font-size: 14px; font-weight: 700; letter-spacing: -0.2px; }
+  .h-sec-l { font-size: 10px; color: #FF6B35; font-weight: 500; }
+
+  .grp-row {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .grp-row::-webkit-scrollbar { display: none; }
+
+  .grp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    width: 56px;
+  }
+
+  .grp-ring {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    padding: 2px;
+    background: linear-gradient(135deg, #FF6B35, #FF3366);
+  }
+
+  .grp-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .grp-avs {
+    position: relative;
+    width: 28px;
+    height: 18px;
+  }
+
+  .grp-a {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    border: 1.5px solid #0a0a0a;
+    font-size: 6px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .grp-n { font-size: 9px; color: #666; font-weight: 500; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 56px; }
+
+  /* Plan cards */
+  .pc {
+    margin: 0 16px 8px;
+    background: #0a0a0a;
+    border: 1px solid #131313;
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .pc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+  .pc-t { font-size: 13px; font-weight: 700; letter-spacing: -0.2px; }
+
+  .tag {
+    font-size: 8px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+    letter-spacing: 0.5px;
+  }
+
+  .tag.open { background: rgba(34,197,94,0.08); color: #22C55E; }
+  .tag.live { background: rgba(255,51,102,0.08); color: #FF3366; }
+  .tag.fr { background: rgba(139,92,246,0.08); color: #8B5CF6; }
+  .tag.done { background: rgba(255,107,53,0.08); color: #FF6B35; }
+
+  .pc-m { display: flex; flex-direction: column; gap: 3px; margin-bottom: 8px; }
+  .pc-r { font-size: 10px; color: #444; }
+
+  .pc-b { display: flex; justify-content: space-between; align-items: center; }
+
+  .avs { display: flex; }
+  .av {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    margin-left: -5px;
+    border: 1.5px solid #0a0a0a;
+    font-size: 8px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .av:first-child { margin-left: 0; }
+
+  .pc-sp { font-size: 9px; color: #333; margin-left: 5px; }
+
+  .btn {
+    padding: 5px 12px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 600;
+    border: none;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn.p { background: #FF6B35; color: #fff; }
+  .btn.o { background: transparent; color: #555; border: 1px solid #1a1a1a; }
+
+  /* Map */
+  .map {
+    width: 100%;
+    height: 100%;
+    background: #080C10;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .road { position: absolute; background: rgba(255,255,255,0.025); border-radius: 1px; }
+  .road.h { height: 1.5px; }
+  .road.v { width: 1.5px; }
+
+  .m-tabs {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    gap: 5px;
+    z-index: 10;
+  }
+
+  .m-tab {
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.05);
+    color: #555;
+  }
+
+  .m-tab.on {
+    background: rgba(255,107,53,0.1);
+    border-color: rgba(255,107,53,0.25);
+    color: #FF6B35;
+  }
+
+  .m-filters {
+    position: absolute;
+    top: 38px;
+    left: 8px;
+    display: flex;
+    gap: 4px;
+    z-index: 10;
+  }
+
+  .m-chip {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 500;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.04);
+    color: #444;
+  }
+
+  .m-chip.on {
+    background: rgba(139,92,246,0.1);
+    border-color: rgba(139,92,246,0.2);
+    color: #8B5CF6;
+  }
+
+  /* Pins */
+  .me {
+    position: absolute;
+    z-index: 6;
+  }
+
+  .me-dot {
+    width: 12px;
+    height: 12px;
+    background: #3B82F6;
+    border-radius: 50%;
+    border: 2px solid rgba(59,130,246,0.2);
+    box-shadow: 0 0 20px rgba(59,130,246,0.3);
+  }
+
+  .me-p {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(59,130,246,0.12);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(0.8); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+
+  .pin {
+    position: absolute;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .pin-a {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    border: 2px solid rgba(0,0,0,0.5);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.4);
+    position: relative;
+  }
+
+  .pin-d {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 12px;
+    height: 12px;
+    background: #22C55E;
+    border-radius: 50%;
+    border: 2px solid #080C10;
+  }
+
+  .pin-n {
+    font-size: 7px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.6);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  }
+
+  .pin-ev {
+    position: absolute;
+    z-index: 5;
+  }
+
+  .pin-ev-b {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.4);
+  }
+
+  .pin-cm {
+    position: absolute;
+    z-index: 5;
+  }
+
+  .pin-cm-b {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: 1.5px solid;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    font-weight: 700;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.4);
+  }
+
+  /* Map card */
+  .m-card {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(16px);
+    border: 1px solid #1a1a1a;
+    border-radius: 14px;
+    padding: 12px;
+    z-index: 10;
+  }
+
+  .mc-r { display: flex; align-items: center; gap: 8px; }
+
+  .mc-a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .mc-i { flex: 1; }
+  .mc-n { font-size: 12px; font-weight: 700; letter-spacing: -0.2px; }
+  .mc-d { font-size: 9px; color: #444; margin-top: 1px; }
+  .mc-au { font-size: 9px; color: #FF6B35; font-weight: 600; margin-top: 1px; }
+
+  .mc-bg {
+    display: inline-block;
+    font-size: 8px;
+    font-weight: 600;
+    padding: 2px 5px;
+    border-radius: 4px;
+    margin-top: 2px;
+    background: rgba(34,197,94,0.08);
+    color: #22C55E;
+  }
+
+  .mc-btns { display: flex; gap: 5px; margin-top: 8px; }
+
+  .mc-btn {
+    flex: 1;
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    text-align: center;
+  }
+
+  .mc-btn.p { background: #FF6B35; color: #fff; }
+  .mc-btn.o { background: transparent; color: #555; border: 1px solid #1a1a1a; }
+
+  /* Detail */
+  .d-hero {
+    margin: 6px 16px 0;
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid #131313;
+    background: #0a0a0a;
+  }
+
+  .dh-tag { font-size: 9px; font-weight: 700; color: #FF6B35; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 3px; }
+  .dh-t { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 12px; }
+  .dh-r { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #666; margin-bottom: 4px; }
+
+  /* Checklist */
+  .cl-s { padding: 14px 16px 0; }
+  .cl-t { font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+
+  .cl-i {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 0.5px solid #0f0f0f;
+    font-size: 11px;
+    color: #aaa;
+  }
+
+  .cl-c {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1.5px solid #2a2a2a;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+  }
+
+  .cl-c.ok { background: #22C55E; border-color: #22C55E; color: #fff; }
+  .cl-w { margin-left: auto; font-size: 9px; color: #333; }
+
+  /* Status rows */
+  .st-s {
+    margin: 10px 16px 0;
+    background: #0a0a0a;
+    border: 1px solid #131313;
+    border-radius: 10px;
+    padding: 10px;
+  }
+
+  .st-l { font-size: 8px; font-weight: 700; color: #333; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+
+  .st-r {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 0;
+    font-size: 10px;
+  }
+
+  .st-a {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 7px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .st-v { margin-left: auto; font-size: 9px; font-weight: 500; }
+
+  /* Memory */
+  .mem-g {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin: 10px 16px 0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .mem-i {
+    aspect-ratio: 1;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1a1a1a;
+    font-size: 9px;
+  }
+
+  .mem-i.tall { grid-row: span 2; }
+
+  .mem-st {
+    display: flex;
+    margin: 12px 16px 0;
+  }
+
+  .ms { flex: 1; text-align: center; }
+  .ms-v { font-size: 18px; font-weight: 800; color: #FF6B35; letter-spacing: -0.5px; }
+  .ms-l { font-size: 8px; color: #333; margin-top: 1px; }
+
+  /* Profile */
+  .pf-top { text-align: center; padding: 10px 16px 0; }
+
+  .pf-av {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FF6B35, #FF3366);
+    margin: 0 auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .pf-name { font-size: 17px; font-weight: 800; letter-spacing: -0.5px; }
+  .pf-loc { font-size: 10px; color: #444; margin-top: 1px; }
+
+  .au-card {
+    margin: 14px 16px 0;
+    background: linear-gradient(135deg, #0F0A00, #1A0F00);
+    border: 1px solid #221508;
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .au-l { font-size: 8px; font-weight: 700; color: #FF6B35; letter-spacing: 3px; margin-bottom: 2px; }
+
+  .au-n {
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    background: linear-gradient(135deg, #FF6B35, #FFAA35);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .au-g {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 0.5px solid #1A0F00;
+  }
+
+  .ag-v { font-size: 15px; font-weight: 700; }
+  .ag-l { font-size: 8px; color: #555; margin-top: 1px; }
+
+  .mn-row {
+    display: flex;
+    gap: 6px;
+    padding: 0 16px;
+    overflow-x: auto;
+    margin-top: 10px;
+  }
+
+  .mn-row::-webkit-scrollbar { display: none; }
+
+  .mn {
+    width: 88px;
+    height: 88px;
+    background: #0a0a0a;
+    border: 1px solid #131313;
+    border-radius: 10px;
+    padding: 8px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .mn-e { font-size: 18px; }
+  .mn-n { font-size: 9px; font-weight: 600; }
+  .mn-d { font-size: 8px; color: #333; }
+
+  .int-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 0 16px;
+    margin-top: 8px;
+  }
+
+  .int-c {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 500;
+    background: rgba(255,107,53,0.05);
+    border: 1px solid rgba(255,107,53,0.12);
+    color: #FF6B35;
+  }
+
+  /* Templates */
+  .tpl-f-row {
+    display: flex;
+    gap: 5px;
+    padding: 0 16px;
+    margin-top: 10px;
+    overflow-x: auto;
+  }
+
+  .tpl-f-row::-webkit-scrollbar { display: none; }
+
+  .tf {
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 500;
+    background: #0a0a0a;
+    border: 1px solid #151515;
+    color: #444;
+    white-space: nowrap;
+  }
+
+  .tf.on { background: rgba(255,107,53,0.06); border-color: rgba(255,107,53,0.2); color: #FF6B35; }
+
+  .tpl-g {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    padding: 0 16px;
+    margin-top: 10px;
+  }
+
+  .tc {
+    background: #0a0a0a;
+    border: 1px solid #131313;
+    border-radius: 10px;
+    padding: 10px;
+  }
+
+  .tc-e { font-size: 20px; margin-bottom: 4px; }
+  .tc-n { font-size: 11px; font-weight: 700; letter-spacing: -0.2px; margin-bottom: 1px; }
+  .tc-m { font-size: 8px; color: #333; line-height: 1.3; }
+  .tc-u { font-size: 8px; color: #FF6B35; font-weight: 500; margin-top: 3px; }
+
+  /* Create form */
+  .cr-t { text-align: center; padding: 10px 16px 0; font-size: 17px; font-weight: 800; letter-spacing: -0.5px; }
+
+  .fg { padding: 0 16px; margin-top: 12px; }
+  .fl { font-size: 9px; font-weight: 600; color: #333; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+
+  .fi {
+    width: 100%;
+    background: #0a0a0a;
+    border: 1px solid #151515;
+    border-radius: 8px;
+    padding: 9px 10px;
+    color: #999;
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .f2 { display: flex; gap: 6px; }
+  .f2 > * { flex: 1; }
+
+  .ip-row { display: flex; flex-wrap: wrap; gap: 5px; }
+
+  .ip {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #0a0a0a;
+    border: 1px solid #151515;
+    border-radius: 16px;
+    padding: 4px 8px;
+    font-size: 10px;
+    color: #999;
+  }
+
+  .ip-a {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    font-size: 7px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ip.add { border-style: dashed; color: #333; }
+
+  .tg-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0a0a0a;
+    border: 1px solid #151515;
+    border-radius: 8px;
+    padding: 9px 10px;
+  }
+
+  .tg-t { font-size: 11px; color: #999; }
+
+  .tg-sw {
+    width: 32px;
+    height: 18px;
+    background: #1a1a1a;
+    border-radius: 9px;
+    position: relative;
+  }
+
+  .tg-k {
+    width: 14px;
+    height: 14px;
+    background: #555;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+  }
+
+  .cr-btn {
+    margin: 14px 16px 0;
+    width: calc(100% - 32px);
+    padding: 12px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #FF6B35, #FF3366);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Shareables */
+  .share-card {
+    width: 280px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  }
+
+  .ig-c {
+    height: 480px;
+    background: linear-gradient(160deg, #080015, #000810, #000F08);
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ig-in {
+    background: rgba(255,255,255,0.03);
+    border: 0.5px solid rgba(255,255,255,0.06);
+    border-radius: 18px;
+    padding: 24px 18px;
+    width: 100%;
+  }
+
+  .ig-e { font-size: 36px; margin-bottom: 10px; }
+  .ig-t { font-size: 18px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 3px; }
+  .ig-m { font-size: 11px; color: #555; margin-bottom: 16px; }
+
+  .ig-ps { display: flex; justify-content: center; gap: 3px; margin-bottom: 14px; }
+  .ig-ph { width: 48px; height: 48px; background: #111; border-radius: 8px; }
+
+  .ig-pp { font-size: 10px; color: #444; margin-bottom: 14px; }
+  .ig-br { font-size: 9px; font-weight: 700; color: #FF6B35; letter-spacing: 2px; }
+
+  .wr-c {
+    height: 480px;
+    background: linear-gradient(135deg, #FF6B35 0%, #FF3366 40%, #8B5CF6 100%);
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .wr-mo { font-size: 11px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; opacity: 0.6; margin-bottom: 2px; }
+  .wr-ti { font-size: 26px; font-weight: 900; letter-spacing: -1px; margin-bottom: 28px; line-height: 1.1; }
+  .wr-s { width: 100%; }
+
+  .wr-r {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .wr-r:last-child { border-bottom: none; }
+  .wr-l { font-size: 12px; font-weight: 500; opacity: 0.7; }
+  .wr-v { font-size: 26px; font-weight: 900; }
+  .wr-br { margin-top: 24px; font-size: 10px; font-weight: 700; letter-spacing: 3px; opacity: 0.4; }
+
+  /* Notifications */
+  .notif {
+    width: 280px;
+    background: #1C1C1E;
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+  }
+
+  .nf-h { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+
+  .nf-i {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #FF6B35, #FF3366);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 900;
+  }
+
+  .nf-a { font-size: 11px; font-weight: 600; flex: 1; }
+  .nf-tm { font-size: 9px; color: #444; }
+  .nf-t { font-size: 12px; font-weight: 700; margin-bottom: 2px; letter-spacing: -0.2px; }
+  .nf-b { font-size: 11px; color: #777; line-height: 1.4; }
+
+  /* Loop */
+  .loop-box {
+    background: #0a0a0a;
+    border: 1px solid #131313;
+    border-radius: 18px;
+    padding: 36px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .loop-s {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 6px;
+  }
+
+  .loop-n {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .loop-t h4 { font-size: 13px; font-weight: 700; letter-spacing: -0.2px; }
+  .loop-t p { font-size: 11px; color: #444; margin-top: 1px; }
+  .loop-l { width: 1px; height: 14px; background: #151515; margin-left: 14px; }
+
+  .footer {
+    text-align: center;
+    padding: 80px 24px 60px;
+    border-top: 1px solid #111;
+  }
+
+  .footer-t {
+    font-family: 'Instrument Serif', serif;
+    font-size: 36px;
+    font-style: italic;
+    color: #222;
+    margin-bottom: 16px;
+  }
+
+  .footer-s { font-size: 11px; color: #222; letter-spacing: 2px; }
+
+  @media (max-width: 768px) {
+    .hero-title { font-size: 40px; }
+    .layer-title { font-size: 32px; }
+    .layer-quote { font-size: 22px; }
+    .screens-row { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HERO ==================== -->
+<div class="hero">
+  <div class="hero-logo">Misfits</div>
+  <h1 class="hero-title">Connections are built offline</h1>
+  <p class="hero-sub">A product thesis built layer by layer — from human truth to the screens that bring it to life.</p>
+  <div class="hero-scroll">Scroll to begin</div>
+</div>
+
+
+<!-- ==================== PART 1: THE THESIS ==================== -->
+<div style="text-align:center;padding:80px 24px 0;">
+  <div style="font-size:11px;font-weight:700;color:#333;letter-spacing:4px;text-transform:uppercase;">Part One</div>
+  <div style="font-family:'Instrument Serif',serif;font-size:36px;color:#444;margin-top:8px;">The Thesis</div>
+</div>
+
+<!-- ==================== LAYER 1 ==================== -->
+<div class="layer">
+  <div class="narrative">
+    <div class="layer-num">Layer 01</div>
+    <h2 class="layer-title">The core human truth</h2>
+
+    <div class="layer-quote">The product isn't solving loneliness. It's solving inertia. People have the desire to meet. They lack the momentum.</div>
+
+    <p class="layer-text">The #1 killer of friendships isn't lack of affection — it's <strong>lack of friction-free reasons to meet.</strong></p>
+
+    <p class="layer-text">College worked because proximity + shared schedule + activities created automatic collisions. Adult life removes all three. The product must recreate that forcing function.</p>
+
+    <div class="sub-title">Why friendships die in adult life</div>
+
+    <ul class="layer-list">
+      <li><strong>No shared space</strong> — college gave you a campus, hostel, canteen. You didn't decide to meet, you just collided.</li>
+      <li><strong>No shared schedule</strong> — classes forced you into the same room. Now everyone's calendar is different.</li>
+      <li><strong>No shared activity</strong> — fests, clubs, sports gave you excuses. Now you need to manufacture one.</li>
+      <li><strong>Initiation cost</strong> — "Want to hang out?" carries social weight. "Am I being clingy? Are they too busy?"</li>
+      <li><strong>Coordination tax</strong> — finding a date, time, place for 4 people on WhatsApp takes 47 messages and 3 days. By then the energy is dead.</li>
+      <li><strong>Default to low-effort</strong> — texting feels like maintaining the friendship. It's not. But it's easier.</li>
+    </ul>
+
+    <div class="sub-title">How this hits across connection types</div>
+
+    <table class="layer-table">
+      <tr><th>Connection</th><th>What's missing</th><th>Core friction</th></tr>
+      <tr><td><strong>Strangers</strong></td><td>Trust + shared context</td><td>"Why would I meet this person?"</td></tr>
+      <tr><td><strong>Weak ties</strong></td><td>Forcing function</td><td>"Not close enough to initiate"</td></tr>
+      <tr><td><strong>Close friends, same city</strong></td><td>Coordination + reason</td><td>"We should meet" stays on WhatsApp forever</td></tr>
+      <tr><td><strong>Close friends, diff city</strong></td><td>Logistics + big reason</td><td>Needs a trip-level plan to justify</td></tr>
+    </table>
+
+    <div class="sub-title">What existing solutions get wrong</div>
+
+    <ul class="layer-list">
+      <li><strong>WhatsApp</strong> — great for chat, terrible at converting "let's meet" into actual meetups. "Let's plan soon" is where friendships go to die.</li>
+      <li><strong>Instagram</strong> — creates the illusion of connection. Liking a story is not a relationship.</li>
+      <li><strong>Meetup/Eventbrite</strong> — top-down, formal, feels like attending a conference.</li>
+      <li><strong>Bumble BFF</strong> — solves discovery, ignores sustaining. Finding people is the easy part.</li>
+      <li><strong>Current Misfits</strong> — solves the stranger-to-acquaintance jump. But communities are the end product, not a funnel into ongoing connections.</li>
+    </ul>
+
+    <div class="layer-callout">
+      <div class="layer-callout-title">Design Constraint</div>
+      <p>Every feature must <strong>reduce friction</strong> or <strong>add momentum</strong>. If it does neither, cut it. Coordination cost must drop to near-zero. Initiating a plan must feel casual, not heavy. Meeting must become the default — not-meeting the exception.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== LAYER 2 ==================== -->
+<div class="layer">
+  <div class="narrative">
+    <div class="layer-num">Layer 02</div>
+    <h2 class="layer-title">The wedge user</h2>
+
+    <div class="layer-quote">The organizer doesn't need a social network. They need a superpower.</div>
+
+    <p class="layer-text">There are three types of people in every friend group:</p>
+
+    <ul class="layer-list">
+      <li><strong>The lonely newcomer</strong> — high intent, small market, leaves once they find friends.</li>
+      <li><strong>The social organizer</strong> — has friends, always the one making plans, pulls entire groups onto any platform they use.</li>
+      <li><strong>The passive friend</strong> — largest segment, zero acquisition motivation, only shows up when dragged.</li>
+    </ul>
+
+    <p class="layer-text"><strong>The organizer is our wedge.</strong> They have a real pain point (coordinating plans is exhausting), and they naturally drag 5-10 people with them. Every organizer acquired = 5-8 users.</p>
+
+    <div class="sub-title">Who is the organizer?</div>
+
+    <p class="layer-text">They're in every friend group. The one who says "let's do something this weekend" while everyone else says "I'm down, you plan." Not necessarily extroverts — they just have higher agency. They hate the deadlock more than anyone else.</p>
+
+    <p class="layer-text">They carry a disproportionate emotional burden — if they stop initiating, the group stops meeting. They know this. It quietly frustrates them.</p>
+
+    <div class="sub-title">Their pain points</div>
+
+    <ul class="layer-list">
+      <li><strong>"I always have to be the one to plan"</strong> — fatigue from always initiating.</li>
+      <li><strong>"Getting everyone to agree is exhausting"</strong> — the WhatsApp back-and-forth on date/time/place.</li>
+      <li><strong>"I run out of ideas"</strong> — defaults to the same 3 restaurants every time.</li>
+      <li><strong>"People flake"</strong> — 2 out of 6 cancel last minute. Demoralizing.</li>
+      <li><strong>"Nobody appreciates the effort"</strong> — planning is invisible labor.</li>
+    </ul>
+
+    <div class="layer-callout">
+      <div class="layer-callout-title">K-Factor Math</div>
+      <p>Organizers don't invite 1 person. They invite groups. Every plan = 4-8 invites. They organize across multiple friend groups — work, college, locality. They're the <strong>bridge node</strong> in the social graph. 1,000 active organizers in a city = 5,000-8,000 users.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== LAYER 3 ==================== -->
+<div class="layer">
+  <div class="narrative">
+    <div class="layer-num">Layer 03</div>
+    <h2 class="layer-title">Two modes, one question</h2>
+
+    <div class="layer-quote">What's the plan tonight?</div>
+
+    <p class="layer-text">The app serves two modes of the same daily question. Both lead to the same outcome: an offline hangout happens.</p>
+
+    <div class="sub-title">Mode 1: I have my people, I need a plan</div>
+
+    <div class="layer-code">
+Current reality (WhatsApp):<br><br>
+1. "Guys let's do something this weekend" → 3 reply, 4 don't see it<br>
+2. "What should we do?" → silence, or "anything works"<br>
+3. Organizer suggests something → "hmm, what else?"<br>
+4. 2 days of back and forth → date picked<br>
+5. "Where?" → another 15 messages<br>
+6. Day of → 2 people cancel<br>
+7. Organizer is exhausted before the hangout even starts
+    </div>
+
+    <p class="layer-text">The product must collapse this entire chain. <strong>Templates kill "what should we do?"</strong> — don't start from blank. <strong>One-tap creation kills the coordination tax</strong> — pick, set, send.</p>
+
+    <div class="layer-callout">
+      <div class="layer-callout-title">Key Philosophy</div>
+      <p><strong>Plans should be dictated, not democratized.</strong> The WhatsApp problem is everyone gets a vote. That's what kills plans. The organizer picks, others join or don't. This mirrors how real friend groups actually work.</p>
+    </div>
+
+    <div class="sub-title">Mode 2: I don't have people, find who's around</div>
+
+    <p class="layer-text">Not "I'm lonely" — more like <strong>"I'm free tonight and none of my usual people are around."</strong> A Tuesday when your flatmate is traveling. A new city for work. A specific interest needing a partner.</p>
+
+    <p class="layer-text">Mode 2 lives as a <strong>map with three layers</strong>: People nearby with shared interests. Events happening in the city (scraped from BookMyShow, District, Insider). Existing hobby communities. All three feed into the same action — creating a plan card.</p>
+
+    <div class="layer-callout">
+      <div class="layer-callout-title">The Bridge</div>
+      <p>These aren't two separate apps. <strong>A stranger from Mode 2 eventually becomes part of your Mode 1 circle.</strong> You meet someone at a boardgame night, hit it off, next time you add them to your friend group's plan. The stranger flywheel feeds the friends flywheel.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== LAYER 4 ==================== -->
+<div class="layer">
+  <div class="narrative">
+    <div class="layer-num">Layer 04</div>
+    <h2 class="layer-title">The Plan Card</h2>
+
+    <div class="layer-quote">Born as an invite. Lives as a plan. Dies as a memory. One artifact, three lives.</div>
+
+    <p class="layer-text">The plan card is the <strong>atomic unit</strong> of the entire product. A single object that shapeshifts through its lifecycle — naturally shareable at every stage for a different reason.</p>
+
+    <table class="layer-table">
+      <tr><th>Stage</th><th>The card is...</th><th>Why it's shared</th></tr>
+      <tr><td><strong>Before</strong></td><td>A beautiful invite poster</td><td>To fill spots, pull people in</td></tr>
+      <tr><td><strong>During</strong></td><td>A live coordination hub</td><td>FOMO for people not there</td></tr>
+      <tr><td><strong>After</strong></td><td>A memory with photos</td><td>To show what happened</td></tr>
+    </table>
+
+    <p class="layer-text">The card must be <strong>beautiful enough to share without embarrassment.</strong> If it looks like a Google Form, nobody posts it. If it looks like a mini poster, they will.</p>
+
+    <div class="sub-title">Templates — the engine</div>
+
+    <p class="layer-text">Templates aren't suggestions. They're <strong>pre-built plan structures</strong> that collapse "what should we do?" Each comes with a checklist, estimated budget, ideal group size, and duration. The organizer doesn't start from blank — they start from 80% done.</p>
+
+    <div class="sub-title">Aura — the trust layer</div>
+
+    <p class="layer-text">Aura isn't gamification for the sake of it. It solves a real problem: <strong>would I trust this stranger enough to meet them?</strong> You earn Aura by showing up, organizing, and being consistent. It's a <strong>reliability score for offline behavior</strong> — not a follower count.</p>
+  </div>
+</div>
+
+<!-- ==================== LAYER 5 ==================== -->
+<div class="layer">
+  <div class="narrative">
+    <div class="layer-num">Layer 05</div>
+    <h2 class="layer-title">Making it contagious</h2>
+
+    <div class="layer-quote">Would a user screenshot this and put it on their Instagram story without being asked? If yes, it has social currency. If no, redesign.</div>
+
+    <p class="layer-text">A viral product doesn't need all six STEPPS from <em>Contagious</em>. It needs to nail one or two deeply. Ours are <strong>Social Currency</strong> and <strong>Triggers</strong>.</p>
+
+    <div class="sub-title">Social Currency</div>
+
+    <p class="layer-text">The product makes ordinary things feel special. A chai with friends is boring. <strong>"Chai Crawl — 4 cafes in Koramangala"</strong> from a Misfits template suddenly feels like an event. Same friends, same chai, but now it has a name, a structure, a card. That's remarkability manufactured.</p>
+
+    <p class="layer-text">Aura works as social currency only if it's visible outside the app — on shared cards, in a monthly wrapped. If it stays internal, it's not social currency.</p>
+
+    <div class="sub-title">Triggers</div>
+
+    <p class="layer-text"><strong>"What are we doing this weekend?"</strong> is a question that already happens every Friday in every friend group. Misfits must become the automatic answer to that moment.</p>
+
+    <ul class="layer-list">
+      <li><strong>Friday push</strong> — weekly anchor, highest value. Own the moment.</li>
+      <li><strong>Friend activity</strong> — "Rahul just created a plan" pulls you in.</li>
+      <li><strong>Proximity signal</strong> — "3 people near you are free tonight" serves Mode 2.</li>
+      <li><strong>Nostalgia nudge</strong> — "College Gang hasn't met in 3 weeks" re-engages dormant groups.</li>
+    </ul>
+
+    <div class="layer-callout">
+      <div class="layer-callout-title">The Rule</div>
+      <p>Everything we build must pass through these two filters. If it doesn't serve <strong>Social Currency</strong> or attach to an existing <strong>Trigger</strong>, it gets cut.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== LAYER 6 ==================== -->
+<div class="layer">
+  <div class="narrative">
+    <div class="layer-num">Layer 06</div>
+    <h2 class="layer-title">The Core Loop</h2>
+
+    <div class="layer-quote">Every step feeds the next. The flywheel that powers Misfits.</div>
+
+    <p class="layer-text">Two flywheels feed the same weekly cycle:</p>
+
+    <ul class="layer-list">
+      <li><strong>Friends flywheel:</strong> Organizer creates plan, invites friends (some non-users), hangout happens, card shared, non-users see it, download, become organizers.</li>
+      <li><strong>Strangers flywheel:</strong> Discover nearby people, join open plan, have good experience, Aura grows, come back, create own plans, pull in their circles.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== PART TWO ==================== -->
+<div class="layer" style="border-top:none;">
+  <div class="narrative" style="text-align:center;">
+    <div style="font-size:11px;font-weight:700;color:#333;letter-spacing:4px;text-transform:uppercase;">Part Two</div>
+    <h2 class="layer-title" style="margin-top:12px;">The Product</h2>
+    <p class="layer-text" style="text-align:center;max-width:480px;margin:0 auto;">Every screen that follows is a direct consequence of the thesis above. Nothing decorative — every pixel serves a layer.</p>
+  </div>
+</div>
+
+<!-- ===== SCREEN 1: HOME ===== -->
+<div class="screens-area">
+  <div class="screens-row">
+    <div class="screen-wrap">
+      <div class="screen-label">Home</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="sbar"><span>9:41</span><span>...</span></div>
+        <div class="sbody">
+          <div class="h-top"><div class="h-greet">Hey Rahul</div><div class="h-sub">Friday evening &middot; Koramangala</div></div>
+          <!-- Two modes -->
+          <div class="h-modes">
+            <div class="h-mode a">
+              <div class="hm-icon">+</div>
+              <div class="hm-t">Make a Plan</div>
+              <div class="hm-s">Pick a template, invite your crew</div>
+            </div>
+            <div class="h-mode g">
+              <div class="hm-icon">~</div>
+              <div class="hm-t">Who's Around?</div>
+              <div class="hm-s">Explore people, events, communities</div>
+            </div>
+          </div>
+          <!-- Groups -->
+          <div class="h-sec"><div class="h-sec-h"><div class="h-sec-t">Your Groups</div><div class="h-sec-l">See all</div></div></div>
+          <div class="grp-row">
+            <div class="grp"><div class="grp-ring"><div class="grp-inner"><div class="grp-avs"><div class="grp-a" style="left:0;background:#FF6B35;">R</div><div class="grp-a" style="left:10px;background:#8B5CF6;">N</div></div></div></div><div class="grp-n">College</div></div>
+            <div class="grp"><div class="grp-ring"><div class="grp-inner"><div class="grp-avs"><div class="grp-a" style="left:0;background:#22C55E;">A</div><div class="grp-a" style="left:10px;background:#3B82F6;">S</div></div></div></div><div class="grp-n">Flatmates</div></div>
+            <div class="grp"><div class="grp-ring"><div class="grp-inner"><div class="grp-avs"><div class="grp-a" style="left:0;background:#F59E0B;">V</div><div class="grp-a" style="left:10px;background:#EC4899;">P</div></div></div></div><div class="grp-n">Work Fam</div></div>
+            <div class="grp"><div class="grp-ring"><div class="grp-inner"><div class="grp-avs"><div class="grp-a" style="left:0;background:#14B8A6;">M</div><div class="grp-a" style="left:10px;background:#F97316;">K</div></div></div></div><div class="grp-n">Cricket</div></div>
+          </div>
+          <!-- Live Plans -->
+          <div class="h-sec"><div class="h-sec-h"><div class="h-sec-t">Tonight</div></div></div>
+          <div class="pc"><div class="pc-top"><div class="pc-t">Boardgame Night</div><div class="tag live">LIVE</div></div><div class="pc-m"><div class="pc-r">Dice & Co, Indiranagar &middot; 8 PM</div></div><div class="pc-b"><div style="display:flex;align-items:center;"><div class="avs"><div class="av" style="background:#FF6B35;">R</div><div class="av" style="background:#8B5CF6;">N</div><div class="av" style="background:#22C55E;">K</div></div><span class="pc-sp">+4</span></div><div class="btn p">View</div></div></div>
+          <div class="pc"><div class="pc-top"><div class="pc-t">Chai Crawl</div><div class="tag open">OPEN</div></div><div class="pc-m"><div class="pc-r">4 cafes, HSR &middot; Tomorrow 4 PM</div></div><div class="pc-b"><div style="display:flex;align-items:center;"><div class="avs"><div class="av" style="background:#3B82F6;">P</div><div class="av" style="background:#F59E0B;">V</div></div><span class="pc-sp">2 spots left</span></div><div class="btn o">Join</div></div></div>
+        </div>
+        <div class="tbar"><div class="tb on"><span class="tb-i">H</span>Home</div><div class="tb"><span class="tb-i">+</span>Create</div><div class="tb"><span class="tb-i">~</span>Radar</div><div class="tb"><span class="tb-i">P</span>Profile</div></div>
+      </div>
+      <div class="screen-note">Two modes front and center. Groups visible — tap to plan with them. Live plans below. This IS Layer 3.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 2-4: MAP LAYERS ===== -->
+<div class="screens-area">
+  <div class="screens-row">
+
+    <!-- Map: People -->
+    <div class="screen-wrap">
+      <div class="screen-label">Map &mdash; People</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="sbar" style="color:rgba(255,255,255,0.5);"><span>9:41</span><span>...</span></div>
+        <div class="sbody" style="height:calc(100% - 46px - 66px);">
+          <div class="map">
+            <!-- Roads -->
+            <div class="road h" style="top:30%;left:5%;width:90%"></div>
+            <div class="road h" style="top:55%;left:10%;width:80%"></div>
+            <div class="road h" style="top:75%;left:5%;width:70%"></div>
+            <div class="road v" style="left:25%;top:10%;height:80%"></div>
+            <div class="road v" style="left:55%;top:15%;height:65%"></div>
+            <div class="road v" style="left:75%;top:5%;height:90%"></div>
+            <!-- Tabs -->
+            <div class="m-tabs"><div class="m-tab on">People</div><div class="m-tab">Events</div><div class="m-tab">Communities</div></div>
+            <!-- Filters -->
+            <div class="m-filters"><div class="m-chip on">Boardgames</div><div class="m-chip">Treks</div><div class="m-chip">Chai</div><div class="m-chip">Music</div></div>
+            <!-- Me -->
+            <div class="me" style="top:50%;left:48%;"><div class="me-dot"></div><div class="me-p"></div></div>
+            <!-- People pins -->
+            <div class="pin" style="top:32%;left:30%;"><div class="pin-a" style="background:#FF6B35;">A</div><div class="pin-n">Ananya</div></div>
+            <div class="pin" style="top:25%;left:62%;"><div class="pin-a" style="background:#8B5CF6;"><div class="pin-d"></div>P</div><div class="pin-n">Priya</div></div>
+            <div class="pin" style="top:60%;left:22%;"><div class="pin-a" style="background:#22C55E;">M</div><div class="pin-n">Mohit</div></div>
+            <div class="pin" style="top:68%;left:70%;"><div class="pin-a" style="background:#3B82F6;"><div class="pin-d"></div>K</div><div class="pin-n">Karthik</div></div>
+            <!-- Card -->
+            <div class="m-card"><div class="mc-r"><div class="mc-a" style="background:#8B5CF6;">P</div><div class="mc-i"><div class="mc-n">Priya</div><div class="mc-d">0.8 km &middot; Boardgames, Chai</div><div class="mc-au">Aura 380</div><div class="mc-bg">Down tonight</div></div></div><div class="mc-btns"><div class="mc-btn p">Start a Plan</div><div class="mc-btn o">Wave</div></div></div>
+          </div>
+        </div>
+        <div class="tbar"><div class="tb"><span class="tb-i">H</span>Home</div><div class="tb"><span class="tb-i">+</span>Create</div><div class="tb on"><span class="tb-i">~</span>Radar</div><div class="tb"><span class="tb-i">P</span>Profile</div></div>
+      </div>
+      <div class="screen-note">Green dot = "Down tonight." Tap a pin to see Aura, interests, and start a plan. This is Mode 2.</div>
+    </div>
+
+    <!-- Map: Events -->
+    <div class="screen-wrap">
+      <div class="screen-label">Map &mdash; Events</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="sbar" style="color:rgba(255,255,255,0.5);"><span>9:41</span><span>...</span></div>
+        <div class="sbody" style="height:calc(100% - 46px - 66px);">
+          <div class="map">
+            <div class="road h" style="top:30%;left:5%;width:90%"></div>
+            <div class="road h" style="top:55%;left:10%;width:80%"></div>
+            <div class="road h" style="top:75%;left:5%;width:70%"></div>
+            <div class="road v" style="left:25%;top:10%;height:80%"></div>
+            <div class="road v" style="left:55%;top:15%;height:65%"></div>
+            <div class="road v" style="left:75%;top:5%;height:90%"></div>
+            <div class="m-tabs"><div class="m-tab">People</div><div class="m-tab on">Events</div><div class="m-tab">Communities</div></div>
+            <div class="m-filters"><div class="m-chip on">Tonight</div><div class="m-chip">This week</div><div class="m-chip">Music</div><div class="m-chip">Food</div></div>
+            <div class="me" style="top:50%;left:48%;"><div class="me-dot"></div><div class="me-p"></div></div>
+            <div class="pin-ev" style="top:28%;left:35%;"><div class="pin-ev-b" style="background:rgba(255,51,102,0.12);color:#FF3366;">L</div></div>
+            <div class="pin-ev" style="top:38%;left:68%;"><div class="pin-ev-b" style="background:rgba(139,92,246,0.12);color:#8B5CF6;">S</div></div>
+            <div class="pin-ev" style="top:62%;left:25%;"><div class="pin-ev-b" style="background:rgba(34,197,94,0.12);color:#22C55E;">O</div></div>
+            <div class="pin-ev" style="top:70%;left:60%;"><div class="pin-ev-b" style="background:rgba(255,107,53,0.12);color:#FF6B35;">C</div></div>
+            <div class="m-card"><div class="mc-r"><div class="mc-a" style="background:rgba(255,51,102,0.12);color:#FF3366;border-radius:10px;">L</div><div class="mc-i"><div class="mc-n">Live Jazz at Windmills</div><div class="mc-d">Indiranagar &middot; 8 PM &middot; BookMyShow</div><div class="mc-au" style="color:#FF3366;">42 interested</div></div></div><div class="mc-btns"><div class="mc-btn p">Create Plan Around This</div></div></div>
+          </div>
+        </div>
+        <div class="tbar"><div class="tb"><span class="tb-i">H</span>Home</div><div class="tb"><span class="tb-i">+</span>Create</div><div class="tb on"><span class="tb-i">~</span>Radar</div><div class="tb"><span class="tb-i">P</span>Profile</div></div>
+      </div>
+      <div class="screen-note">Scraped from BMS, District, Insider. Map never feels empty. Tap an event to build a plan around it.</div>
+    </div>
+
+    <!-- Map: Communities -->
+    <div class="screen-wrap">
+      <div class="screen-label">Map &mdash; Communities</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="sbar" style="color:rgba(255,255,255,0.5);"><span>9:41</span><span>...</span></div>
+        <div class="sbody" style="height:calc(100% - 46px - 66px);">
+          <div class="map">
+            <div class="road h" style="top:30%;left:5%;width:90%"></div>
+            <div class="road h" style="top:55%;left:10%;width:80%"></div>
+            <div class="road h" style="top:75%;left:5%;width:70%"></div>
+            <div class="road v" style="left:25%;top:10%;height:80%"></div>
+            <div class="road v" style="left:55%;top:15%;height:65%"></div>
+            <div class="road v" style="left:75%;top:5%;height:90%"></div>
+            <div class="m-tabs"><div class="m-tab">People</div><div class="m-tab">Events</div><div class="m-tab on">Communities</div></div>
+            <div class="me" style="top:50%;left:48%;"><div class="me-dot"></div><div class="me-p"></div></div>
+            <div class="pin-cm" style="top:25%;left:28%;"><div class="pin-cm-b" style="background:rgba(255,107,53,0.06);border-color:rgba(255,107,53,0.2);"><span style="font-size:14px;">B</span><span style="font-size:6px;color:#FF6B35;">32</span></div></div>
+            <div class="pin-cm" style="top:35%;left:65%;"><div class="pin-cm-b" style="background:rgba(139,92,246,0.06);border-color:rgba(139,92,246,0.2);"><span style="font-size:14px;">R</span><span style="font-size:6px;color:#8B5CF6;">18</span></div></div>
+            <div class="pin-cm" style="top:65%;left:40%;"><div class="pin-cm-b" style="background:rgba(34,197,94,0.06);border-color:rgba(34,197,94,0.2);"><span style="font-size:14px;">T</span><span style="font-size:6px;color:#22C55E;">45</span></div></div>
+            <div class="m-card"><div class="mc-r"><div class="mc-a" style="background:rgba(255,107,53,0.1);color:#FF6B35;border-radius:10px;">B</div><div class="mc-i"><div class="mc-n">Board Game Republic</div><div class="mc-d">Koramangala &middot; 32 members</div><div class="mc-au">Next session: Saturday 6 PM</div></div></div><div class="mc-btns"><div class="mc-btn p">Join Community</div><div class="mc-btn o">View Plans</div></div></div>
+          </div>
+        </div>
+        <div class="tbar"><div class="tb"><span class="tb-i">H</span>Home</div><div class="tb"><span class="tb-i">+</span>Create</div><div class="tb on"><span class="tb-i">~</span>Radar</div><div class="tb"><span class="tb-i">P</span>Profile</div></div>
+      </div>
+      <div class="screen-note">Existing Misfits communities on the map. The cold-start safety net — there's always something here.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 5-6: TEMPLATES & CREATE ===== -->
+<div class="screens-area">
+  <div class="screens-row">
+
+    <!-- Templates -->
+    <div class="screen-wrap">
+      <div class="screen-label">Templates</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="sbar"><span>9:41</span><span>...</span></div>
+        <div class="sbody">
+          <div class="h-top"><div class="h-greet">Plan Templates</div><div class="h-sub">Don't start from blank. Start from 80% done.</div></div>
+          <div class="tpl-f-row"><div class="tf on">All</div><div class="tf">Food & Drink</div><div class="tf">Outdoors</div><div class="tf">Games</div><div class="tf">Chill</div></div>
+          <div class="tpl-g">
+            <div class="tc"><div class="tc-e">C</div><div class="tc-n">Chai Crawl</div><div class="tc-m">4 cafes &middot; 3-4 hrs &middot; 4-6 ppl</div><div class="tc-u">Used 2.4k times</div></div>
+            <div class="tc"><div class="tc-e">T</div><div class="tc-n">Sunrise Trek</div><div class="tc-m">5 AM start &middot; 5-6 hrs &middot; 6-10 ppl</div><div class="tc-u">Used 1.8k times</div></div>
+            <div class="tc"><div class="tc-e">B</div><div class="tc-n">Boardgame Night</div><div class="tc-m">Venue + games &middot; 3 hrs &middot; 4-8 ppl</div><div class="tc-u">Used 3.1k times</div></div>
+            <div class="tc"><div class="tc-e">M</div><div class="tc-n">Midnight Maggi</div><div class="tc-m">Late night trek &middot; 4 hrs &middot; 5-8 ppl</div><div class="tc-u">Used 890 times</div></div>
+            <div class="tc"><div class="tc-e">P</div><div class="tc-n">Potluck Dinner</div><div class="tc-m">Each one cooks &middot; 4 hrs &middot; 6-10 ppl</div><div class="tc-u">Used 1.2k times</div></div>
+            <div class="tc"><div class="tc-e">F</div><div class="tc-n">Friday Pub Quiz</div><div class="tc-m">Teams of 4 &middot; 2 hrs &middot; 8-16 ppl</div><div class="tc-u">Used 760 times</div></div>
+          </div>
+        </div>
+        <div class="tbar"><div class="tb"><span class="tb-i">H</span>Home</div><div class="tb on"><span class="tb-i">+</span>Create</div><div class="tb"><span class="tb-i">~</span>Radar</div><div class="tb"><span class="tb-i">P</span>Profile</div></div>
+      </div>
+      <div class="screen-note">Each template = checklist + budget + group size + duration. The organizer goes from "what should we do?" to "who's coming?" in one tap.</div>
+    </div>
+
+    <!-- Create Plan -->
+    <div class="screen-wrap">
+      <div class="screen-label">Create Plan</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="sbar"><span>9:41</span><span>...</span></div>
+        <div class="sbody">
+          <div class="cr-t">Chai Crawl</div>
+          <div class="fg"><div class="fl">DATE & TIME</div><div class="f2"><div class="fi">Sat, Mar 8</div><div class="fi">4:00 PM</div></div></div>
+          <div class="fg"><div class="fl">LOCATION</div><div class="fi">HSR Layout, Bangalore</div></div>
+          <div class="fg"><div class="fl">INVITE FRIENDS</div><div class="ip-row"><div class="ip"><div class="ip-a" style="background:#FF6B35;">N</div>Neha</div><div class="ip"><div class="ip-a" style="background:#8B5CF6;">K</div>Karan</div><div class="ip"><div class="ip-a" style="background:#22C55E;">V</div>Varun</div><div class="ip add">+ Add</div></div></div>
+          <div class="fg"><div class="fl">OR INVITE A GROUP</div><div class="ip-row"><div class="ip" style="border-color:rgba(255,107,53,0.2);color:#FF6B35;">College Gang</div><div class="ip" style="color:#555;">Flatmates</div></div></div>
+          <div class="fg"><div class="fl">OPEN TO STRANGERS?</div><div class="tg-bar"><div class="tg-t">Let people nearby join</div><div class="tg-sw"><div class="tg-k"></div></div></div></div>
+          <button class="cr-btn">Create Plan Card</button>
+        </div>
+        <div class="tbar"><div class="tb"><span class="tb-i">H</span>Home</div><div class="tb on"><span class="tb-i">+</span>Create</div><div class="tb"><span class="tb-i">~</span>Radar</div><div class="tb"><span class="tb-i">P</span>Profile</div></div>
+      </div>
+      <div class="screen-note">Template pre-fills 80%. Invite friends OR a group. Toggle open/closed. One button — the plan card is born.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 7-9: PLAN CARD LIFECYCLE ===== -->
+<div class="screens-area">
+  <div class="screens-row">
+
+    <!-- Life 1: Invite -->
+    <div class="screen-wrap">
+      <div class="screen-label">Plan Card &mdash; Invite</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="sbar"><span>9:41</span><span>...</span></div>
+        <div class="sbody">
+          <div class="d-hero">
+            <div class="dh-tag">Open Plan</div>
+            <div class="dh-t">Chai Crawl</div>
+            <div class="dh-r"><span>C</span> 4 cafes in HSR</div>
+            <div class="dh-r"><span>~</span> Sat, Mar 8 &middot; 4:00 PM</div>
+            <div class="dh-r"><span>$</span> ~250 per person</div>
+          </div>
+          <div class="cl-s"><div class="cl-t">Checklist</div>
+            <div class="cl-i"><div class="cl-c ok">v</div>Pick 4 cafes on route<div class="cl-w">Rahul</div></div>
+            <div class="cl-i"><div class="cl-c"></div>Book table at Cafe 1<div class="cl-w">—</div></div>
+            <div class="cl-i"><div class="cl-c"></div>Share meeting point<div class="cl-w">—</div></div>
+          </div>
+          <div class="st-s"><div class="st-l">WHO'S IN (3/6)</div>
+            <div class="st-r"><div class="st-a" style="background:#FF6B35;">R</div>Rahul<div class="st-v" style="color:#22C55E;">Going</div></div>
+            <div class="st-r"><div class="st-a" style="background:#8B5CF6;">N</div>Neha<div class="st-v" style="color:#22C55E;">Going</div></div>
+            <div class="st-r"><div class="st-a" style="background:#22C55E;">K</div>Karan<div class="st-v" style="color:#F59E0B;">Maybe</div></div>
+            <div class="st-r"><div class="st-a" style="background:#3B82F6;">V</div>Varun<div class="st-v" style="color:#555;">Pending</div></div>
+          </div>
+        </div>
+        <div class="tbar"><div class="tb"><span class="tb-i">H</span>Home</div><div class="tb on"><span class="tb-i">+</span>Create</div><div class="tb"><span class="tb-i">~</span>Radar</div><div class="tb"><span class="tb-i">P</span>Profile</div></div>
+      </div>
+      <div class="screen-note">Born as an invite. Checklist from template. Share via WhatsApp — non-users get a preview link that pulls them in.</div>
+    </div>
+
+    <!-- Life 2: Live -->
+    <div class="screen-wrap">
+      <div class="screen-label">Plan Card &mdash; Live</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="sbar"><span>9:41</span><span>...</span></div>
+        <div class="sbody">
+          <div class="d-hero" style="border-color:rgba(255,51,102,0.15);background:rgba(255,51,102,0.02);">
+            <div class="dh-tag" style="color:#FF3366;">HAPPENING NOW</div>
+            <div class="dh-t">Chai Crawl</div>
+            <div class="dh-r"><span>~</span> Cafe 2 of 4 &middot; Third Wave</div>
+            <div class="dh-r"><span>T</span> Started 1h ago</div>
+          </div>
+          <div class="cl-s"><div class="cl-t">Progress</div>
+            <div class="cl-i"><div class="cl-c ok">v</div>Cafe 1: Hatti Kaapi<div class="cl-w" style="color:#22C55E;">Done</div></div>
+            <div class="cl-i" style="color:#fff;"><div class="cl-c" style="background:rgba(255,51,102,0.15);border-color:#FF3366;color:#FF3366;">></div>Cafe 2: Third Wave<div class="cl-w" style="color:#FF3366;">Now</div></div>
+            <div class="cl-i"><div class="cl-c"></div>Cafe 3: Blue Tokai<div class="cl-w">Next</div></div>
+            <div class="cl-i"><div class="cl-c"></div>Cafe 4: Subko<div class="cl-w">—</div></div>
+          </div>
+          <div class="st-s"><div class="st-l">LIVE STATUS</div>
+            <div class="st-r"><div class="st-a" style="background:#FF6B35;">R</div>Rahul<div class="st-v" style="color:#22C55E;">At venue</div></div>
+            <div class="st-r"><div class="st-a" style="background:#8B5CF6;">N</div>Neha<div class="st-v" style="color:#22C55E;">At venue</div></div>
+            <div class="st-r"><div class="st-a" style="background:#22C55E;">K</div>Karan<div class="st-v" style="color:#F59E0B;">On the way</div></div>
+          </div>
+        </div>
+        <div class="tbar"><div class="tb"><span class="tb-i">H</span>Home</div><div class="tb on"><span class="tb-i">+</span>Create</div><div class="tb"><span class="tb-i">~</span>Radar</div><div class="tb"><span class="tb-i">P</span>Profile</div></div>
+      </div>
+      <div class="screen-note">Same card, now a live dashboard. The plan card runs the hangout — no more "where are you?" texts.</div>
+    </div>
+
+    <!-- Life 3: Memory -->
+    <div class="screen-wrap">
+      <div class="screen-label">Plan Card &mdash; Memory</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="sbar"><span>9:41</span><span>...</span></div>
+        <div class="sbody">
+          <div class="d-hero" style="border-color:rgba(255,107,53,0.15);background:rgba(255,107,53,0.02);">
+            <div class="dh-tag">Memory</div>
+            <div class="dh-t">Chai Crawl</div>
+            <div class="dh-r"><span>~</span> Mar 8, 2026 &middot; 4 cafes completed</div>
+            <div class="dh-r"><span>P</span> with Neha, Karan & Varun</div>
+          </div>
+          <div class="mem-g">
+            <div class="mem-i tall" style="background:#1a1200;">photo</div>
+            <div class="mem-i" style="background:#0a1200;">photo</div>
+            <div class="mem-i" style="background:#12000a;">photo</div>
+          </div>
+          <div class="mem-st">
+            <div class="ms"><div class="ms-v">4</div><div class="ms-l">Cafes Hit</div></div>
+            <div class="ms"><div class="ms-v">3h</div><div class="ms-l">Duration</div></div>
+            <div class="ms"><div class="ms-v">+15</div><div class="ms-l">Aura Earned</div></div>
+          </div>
+          <div style="margin:14px 16px 0;"><button class="cr-btn" style="width:100%;margin:0;">Share as Story Card</button></div>
+        </div>
+        <div class="tbar"><div class="tb"><span class="tb-i">H</span>Home</div><div class="tb on"><span class="tb-i">+</span>Create</div><div class="tb"><span class="tb-i">~</span>Radar</div><div class="tb"><span class="tb-i">P</span>Profile</div></div>
+      </div>
+      <div class="screen-note">Same card, now a memory. Photos, stats, Aura earned. "Share as Story Card" = Social Currency. This is Layer 5 in action.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 10-13: PROFILE, SHAREABLES, TRIGGERS ===== -->
+<div class="screens-area">
+  <div class="screens-row">
+
+    <!-- Profile -->
+    <div class="screen-wrap">
+      <div class="screen-label">Profile & Aura</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="sbar"><span>9:41</span><span>...</span></div>
+        <div class="sbody">
+          <div class="pf-top"><div class="pf-av">R</div><div class="pf-name">Rahul</div><div class="pf-loc">Koramangala, Bangalore</div></div>
+          <div class="au-card"><div class="au-l">AURA SCORE</div><div class="au-n">420</div><div class="au-g"><div><div class="ag-v">18</div><div class="ag-l">Organized</div></div><div><div class="ag-v">34</div><div class="ag-l">Attended</div></div><div><div class="ag-v">12</div><div class="ag-l">New People</div></div></div></div>
+          <div class="h-sec"><div class="h-sec-h"><div class="h-sec-t">Your Plans</div></div></div>
+          <div class="mn-row"><div class="mn"><div class="mn-e">C</div><div><div class="mn-n">Chai Crawl</div><div class="mn-d">Mar 8</div></div></div><div class="mn"><div class="mn-e">B</div><div><div class="mn-n">Boardgames</div><div class="mn-d">Mar 1</div></div></div><div class="mn"><div class="mn-e">T</div><div><div class="mn-n">Nandi Trek</div><div class="mn-d">Feb 22</div></div></div></div>
+          <div class="h-sec"><div class="h-sec-h"><div class="h-sec-t">Interests</div></div></div>
+          <div class="int-row"><div class="int-c">Boardgames</div><div class="int-c">Treks</div><div class="int-c">Chai</div><div class="int-c">Cricket</div></div>
+        </div>
+        <div class="tbar"><div class="tb"><span class="tb-i">H</span>Home</div><div class="tb"><span class="tb-i">+</span>Create</div><div class="tb"><span class="tb-i">~</span>Radar</div><div class="tb on"><span class="tb-i">P</span>Profile</div></div>
+      </div>
+      <div class="screen-note">Aura front and center. This is what strangers check before joining your plan.</div>
+    </div>
+
+    <!-- Post-plan card -->
+    <div class="screen-wrap">
+      <div class="screen-label">Post-Plan Card</div>
+      <div class="share-card">
+        <div class="ig-c">
+          <div class="ig-in">
+            <div class="ig-e">C</div>
+            <div class="ig-t">Chai Crawl</div>
+            <div class="ig-m">4 cafes in HSR &middot; Saturday, Mar 8</div>
+            <div class="ig-ps"><div class="ig-ph"></div><div class="ig-ph"></div><div class="ig-ph"></div></div>
+            <div class="ig-pp">with Neha, Karan & Varun</div>
+            <div class="ig-br">PLANNED ON MISFITS</div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-note">Auto-generated after every hangout. Beautiful enough to post unprompted. "PLANNED ON MISFITS" = free billboard.</div>
+    </div>
+
+    <!-- Wrapped -->
+    <div class="screen-wrap">
+      <div class="screen-label">Monthly Wrapped</div>
+      <div class="share-card">
+        <div class="wr-c">
+          <div class="wr-mo">February 2026</div>
+          <div class="wr-ti">Your Month<br>in Real Life</div>
+          <div class="wr-s">
+            <div class="wr-r"><span class="wr-l">Plans completed</span><span class="wr-v">9</span></div>
+            <div class="wr-r"><span class="wr-l">New people met</span><span class="wr-v">7</span></div>
+            <div class="wr-r"><span class="wr-l">Neighborhoods</span><span class="wr-v">5</span></div>
+            <div class="wr-r"><span class="wr-l">Aura earned</span><span class="wr-v">+85</span></div>
+          </div>
+          <div class="wr-br">MISFITS</div>
+        </div>
+      </div>
+      <div class="screen-note">Spotify Wrapped for your social life. People will share this without being asked.</div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="screen-wrap">
+      <div class="screen-label">Triggers</div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="notif"><div class="nf-h"><div class="nf-i">M</div><span class="nf-a">Misfits</span><span class="nf-tm">Fri 5 PM</span></div><div class="nf-t">What's the plan this weekend?</div><div class="nf-b">6 plans near Koramangala. Priya is hosting Boardgame Night tonight.</div></div>
+        <div class="notif"><div class="nf-h"><div class="nf-i">M</div><span class="nf-a">Misfits</span><span class="nf-tm">Fri 5 PM</span></div><div class="nf-t">College Gang hasn't met in 3 weeks</div><div class="nf-b">Last plan was Feb 15. Trending: Midnight Maggi Trek.</div></div>
+        <div class="notif"><div class="nf-h"><div class="nf-i">M</div><span class="nf-a">Misfits</span><span class="nf-tm">Tue 7 PM</span></div><div class="nf-t">3 people near you are free tonight</div><div class="nf-b">Ananya, Mohit & Karthik are down. Start a plan?</div></div>
+      </div>
+      <div class="screen-note">Friday push = weekly trigger. Nostalgia nudge re-engages groups. Weekday proximity serves Mode 2.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 14: CORE LOOP ===== -->
+<div class="screens-area">
+  <div class="loop-box">
+    <div class="loop-s"><div class="loop-n" style="background:rgba(255,107,53,0.08);color:#FF6B35;">1</div><div class="loop-t"><h4>Trigger Fires</h4><p>Friday 5pm — "What are we doing this weekend?"</p></div></div><div class="loop-l"></div>
+    <div class="loop-s"><div class="loop-n" style="background:rgba(139,92,246,0.08);color:#8B5CF6;">2</div><div class="loop-t"><h4>Organizer Opens Misfits</h4><p>Make a plan with friends OR explore the map</p></div></div><div class="loop-l"></div>
+    <div class="loop-s"><div class="loop-n" style="background:rgba(34,197,94,0.08);color:#22C55E;">3</div><div class="loop-t"><h4>Plan Card is Born</h4><p>Template picked, friends invited, non-users get WhatsApp link</p></div></div><div class="loop-l"></div>
+    <div class="loop-s"><div class="loop-n" style="background:rgba(255,51,102,0.08);color:#FF3366;">4</div><div class="loop-t"><h4>Hangout Happens Offline</h4><p>Live status, checklist, route — the card runs the show</p></div></div><div class="loop-l"></div>
+    <div class="loop-s"><div class="loop-n" style="background:rgba(255,107,53,0.08);color:#FF6B35;">5</div><div class="loop-t"><h4>Card Transforms into Memory</h4><p>Photos added, Aura earned, beautiful story card auto-generated</p></div></div><div class="loop-l"></div>
+    <div class="loop-s"><div class="loop-n" style="background:rgba(139,92,246,0.08);color:#8B5CF6;">6</div><div class="loop-t"><h4>Share — Social Currency</h4><p>Instagram story, WhatsApp. Non-users see it. FOMO kicks in.</p></div></div><div class="loop-l"></div>
+    <div class="loop-s"><div class="loop-n" style="background:rgba(34,197,94,0.08);color:#22C55E;">7</div><div class="loop-t"><h4>New Users Enter</h4><p>Download, join open plans or become organizers themselves</p></div></div><div class="loop-l"></div>
+    <div class="loop-s"><div class="loop-n" style="background:rgba(255,51,102,0.08);color:#FF3366;">8</div><div class="loop-t"><h4>Next Friday — Loop Repeats</h4><p>More users, more plans, more shares. The cycle compounds.</p></div></div>
+  </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<div class="footer">
+  <div class="footer-t">What's the plan tonight?</div>
+  <div class="footer-s">MISFITS &middot; PRODUCT THESIS &middot; MARCH 2026</div>
+</div>
+
+</body>
+</html>
